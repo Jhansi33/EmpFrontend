@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Dashboard</title>
+		<style>
+			body { font-family: Arial, sans-serif; padding: 20px; }
+			.card { border: 1px solid #ddd; padding: 20px; max-width: 400px; border-radius: 5px; }
+			button { margin-top: 15px; padding: 8px 15px; background: #dc3545; color: white; border: none; cursor: pointer;}
+		</style>
+	</head>
+	<body>
+		<h1>Welcome to Emp Dashboard Page</h1>
+		
+		<div class="card" id="dashboard-content" style="display: none;">
+			<h2><b>Name: </b><span id="emp-name"></span></h2>
+			<h2><b>Email: </b><span id="emp-email"></span></h2>
+			<br><br>
+			<button id="logout-btn">Logout</button>
+		</div>
+
+		<script>
+			const empDataStr = localStorage.getItem('emplogged');
+			if (!empDataStr) {
+				window.location.href = 'index.html';
+			} else {
+				const empData = JSON.parse(empDataStr);
+				document.getElementById('emp-name').innerText = empData.name;
+				document.getElementById('emp-email').innerText = empData.email;
+				document.getElementById('dashboard-content').style.display = 'block';
+			}
+
+			document.getElementById('logout-btn').addEventListener('click', function() {
+				localStorage.removeItem('emplogged');
+				window.location.href = 'index.html';
+			});
+		</script>
+	</body>
+</html>
